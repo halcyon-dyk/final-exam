@@ -27,7 +27,7 @@ class MemoPanel {
     [-1, 1].forEach((direction, index) => {
       const bx = x + width - 78 + index * 50;
       const button = scene.add.rectangle(bx, y + 24, 44, 44, 0x30363a).setInteractive({ useHandCursor: true });
-      const label = scene.add.text(bx, y + 24, direction < 0 ? "‹" : "›", { color: "#d7d2c8", fontSize: "22px" }).setOrigin(0.5);
+      const label = scene.add.text(bx, y + 24, direction < 0 ? "‹" : "›", { color: "#d7d2c8", fontFamily: "sans-serif", fontSize: "22px" }).setOrigin(0.5);
       button.on("pointerdown", () => {
         this.page = Math.max(0, Math.min(this.state.notes.length - 1, this.page + direction));
         this.render();

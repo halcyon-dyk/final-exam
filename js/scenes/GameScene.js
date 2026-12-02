@@ -47,12 +47,12 @@ class GameScene extends Phaser.Scene {
       fontFamily: "sans-serif",
       fontSize: "44px",
     }).setDepth(20);
-    this.previousArrow = this.add.text(24, height - 26, "◀", { color: isDarkRoom ? "#d7d2c8" : "#374151", fontSize: "32px" })
+    this.previousArrow = this.add.text(24, height - 26, "◀", { color: isDarkRoom ? "#d7d2c8" : "#374151", fontFamily: "sans-serif", fontSize: "32px" })
       .setOrigin(0, 0.5)
       .setDepth(20)
       .setInteractive({ useHandCursor: true });
     this.previousArrow.on("pointerdown", () => { window.audioManager.playEffect("click"); this.moveToPreviousRoom(); });
-    this.nextArrow = this.add.text(width - 24, height - 26, "▶", { color: isDarkRoom ? "#d7d2c8" : "#374151", fontSize: "32px" })
+    this.nextArrow = this.add.text(width - 24, height - 26, "▶", { color: isDarkRoom ? "#d7d2c8" : "#374151", fontFamily: "sans-serif", fontSize: "32px" })
       .setOrigin(1, 0.5)
       .setDepth(20)
       .setInteractive({ useHandCursor: true });
@@ -86,12 +86,12 @@ class GameScene extends Phaser.Scene {
     const elements = [];
     const add = e => { e.setDepth(500); elements.push(e); return e; };
     add(this.add.rectangle(width / 2, height / 2, 350, 280, 0x30363a));
-    add(this.add.text(width / 2, height / 2 - 100, help ? "사물 조사 → 도구 선택 → 사용\n조합: 도구 선택 → 조합 → 다른 도구\n메모장과 힌트에서 단서를 확인하세요.\n이 화면에서는 시간이 멈춥니다." : "일시정지\n시간이 멈췄습니다.", {fontSize:"18px",color:"#d7d2c8",align:"center",wordWrap:{width:320}}).setOrigin(0.5,0));
-    const toggle = add(this.add.text(width / 2, height / 2 + 55, "", {fontSize:"18px",color:"#d79a32"}).setOrigin(0.5).setInteractive({useHandCursor:true}));
+    add(this.add.text(width / 2, height / 2 - 100, help ? "사물 조사 → 도구 선택 → 사용\n조합: 도구 선택 → 조합 → 다른 도구\n메모장과 힌트에서 단서를 확인하세요.\n이 화면에서는 시간이 멈춥니다." : "일시정지\n시간이 멈췄습니다.", {fontFamily:"sans-serif",fontSize:"18px",color:"#d7d2c8",align:"center",padding:{top:4,bottom:4},lineSpacing:6,wordWrap:{width:320}}).setOrigin(0.5,0));
+    const toggle = add(this.add.text(width / 2, height / 2 + 55, "", {fontFamily:"sans-serif",fontSize:"18px",color:"#d79a32",padding:{top:4,bottom:4}}).setOrigin(0.5).setInteractive({useHandCursor:true}));
     const refresh = () => toggle.setText(`깜빡임: ${localStorage.getItem("escapeDisableFlash") === "true" ? "꺼짐" : "켜짐"}`);
     refresh();
     toggle.on("pointerdown", () => {localStorage.setItem("escapeDisableFlash", String(localStorage.getItem("escapeDisableFlash") !== "true"));refresh();});
-    add(this.add.text(width / 2, height / 2 + 105, "계속하기", {fontSize:"22px",color:"#d7d2c8"}).setOrigin(0.5).setInteractive({useHandCursor:true})).on("pointerdown", () => {elements.forEach(e=>e.destroy());this.pausedForMenu=false;});
+    add(this.add.text(width / 2, height / 2 + 105, "계속하기", {fontFamily:"sans-serif",fontSize:"22px",color:"#d7d2c8",padding:{top:4,bottom:4}}).setOrigin(0.5).setInteractive({useHandCursor:true})).on("pointerdown", () => {elements.forEach(e=>e.destroy());this.pausedForMenu=false;});
     window.fitDialog(this,elements);
   }
 

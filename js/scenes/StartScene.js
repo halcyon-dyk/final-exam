@@ -70,10 +70,10 @@ class StartScene extends Phaser.Scene {
     const add = element => { elements.push(element.setDepth(500)); return element; };
     const close = () => { elements.forEach(element => element.destroy()); this.confirmElements = []; };
     add(this.add.rectangle(width / 2, height / 2, Math.min(360, width - 20), 220, 0x111315).setStrokeStyle(2, 0xd79a32));
-    add(this.add.text(width / 2, height / 2 - 40, "진행 중인 기록을 지우고\n새 게임을 시작할까요?", { fontSize: "22px", color: "#d7d2c8", align: "center" }).setOrigin(0.5));
+    add(this.add.text(width / 2, height / 2 - 40, "진행 중인 기록을 지우고\n새 게임을 시작할까요?", { fontFamily: "sans-serif", fontSize: "22px", color: "#d7d2c8", align: "center", padding: { top: 4, bottom: 4 }, lineSpacing: 6 }).setOrigin(0.5));
     [["취소", -65, close], ["새 게임", 65, () => { close(); this.startNewGame(); }]].forEach(([label, offset, action]) => {
       add(this.add.rectangle(width / 2 + offset, height / 2 + 55, 110, 44, 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true })).on("pointerdown", action);
-      add(this.add.text(width / 2 + offset, height / 2 + 55, label, { fontSize: "18px", color: "#d7d2c8" }).setOrigin(0.5));
+      add(this.add.text(width / 2 + offset, height / 2 + 55, label, { fontFamily: "sans-serif", fontSize: "18px", color: "#d7d2c8", padding: { top: 4, bottom: 4 } }).setOrigin(0.5));
     });
     window.fitDialog(this, elements);
   }

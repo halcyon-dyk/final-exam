@@ -75,7 +75,7 @@ class InvestigationPanel {
       const x = this.closeButton.x + direction * 112 * this.closeButton.scaleX;
       const y = this.closeButton.y;
       const button = this.scene.add.rectangle(x, y, 44, 48, 0x30363a).setStrokeStyle(1, 0xd79a32).setDepth(100).setScale(this.closeButton.scaleX).setInteractive({ useHandCursor: true });
-      const label = this.scene.add.text(x, y, direction < 0 ? "‹" : "›", { color: "#d7d2c8", fontSize: "22px" }).setOrigin(0.5).setDepth(100).setScale(this.closeButton.scaleX);
+      const label = this.scene.add.text(x, y, direction < 0 ? "‹" : "›", { color: "#d7d2c8", fontFamily: "sans-serif", fontSize: "22px" }).setOrigin(0.5).setDepth(100).setScale(this.closeButton.scaleX);
       button.on("pointerdown", () => this.showPages(title, pages, next, action));
       this.pageControls.push(button, label);
     });

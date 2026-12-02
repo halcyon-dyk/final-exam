@@ -8,3 +8,9 @@
 - 날짜와 시각: 2026-11-29 21:57 / 요청 요약: 통제실 배선도를 조작 안내로 변경 / 수정한 파일: js/rooms/ControlRoom.js, index.html, spec.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 정비실 발견 단서를 통제실에서 활용하도록 중복 정답을 제거. 종이 효과음과 기존 저장 유지, 모바일 이름표 줄바꿈 적용. 기존 3폭 9상태 배치 검사 통과 및 모바일 화면 확인.
 
 - 날짜와 시각: 2026-11-29 22:14 / 요청 요약: 통제실 모니터 기록 복원 퍼즐 추가 / 수정한 파일: js/puzzles/RecordPuzzle.js, js/state/Clues.js, js/rooms/ControlRoom.js, js/ui/HintPanel.js, index.html, spec.md, design.md, tasks.md, js/images/visual-states.md, tests/record-harness.js, tests/power-browser.cjs, tests/enhanced-harness.js, tests/visual-harness.js, tests/audit-harness.js, tests/hints.cjs, tests/regression.cjs, tests/toolbox-browser.cjs, tests/README.md, prompt.txt, work-log.md / 판단 근거: 합의한 원문 BADC를 독립 퍼즐로 구현하고 배선과 최종 비상문 사이에 연결. 기존 배경/음원 사용 및 기존 열린 문 보존. 단위·24순열·3폭 실제 클릭·6회 새로고침 전체 탈출·10상태 배치·음향 회귀 통과.
+
+- 날짜와 시각: 2026-12-02 23:51 / 요청 요약: 코드·사운드·이미지·게임 전체를 점검하고 수정 없이 보고 / 수정한 파일: tests/review-2026-12-02.md, tests 검사 산출물(PNG 및 audio-audit.json), tasks.md, prompt.txt, work-log.md / 판단 근거: 전체 진행 및 저장 검사는 통과했으나 모바일 시작/결과 가독성, 획득 표시, 짧은 안내, 리사이즈 종료음 반복을 화면·코드·임시 재현 검사로 확인했다. 게임 코드와 자산은 수정하지 않았다.
+
+- 날짜와 시각: 2026-12-02 23:54 / 요청 요약: 새 게임 확인창과 도움말 문구 윗부분 잘림 수정 / 수정한 파일: js/scenes/StartScene.js, js/scenes/GameScene.js, index.html, tasks.md, prompt.txt, work-log.md, tests/visual-text-*.png 검사 산출물 / 판단 근거: 기본 글꼴의 한글 줄 높이가 좁아 잘리는 화면을 재현. 시스템 글꼴·상하 4px 여백·본문 줄 간격 6px 적용 후 PC/320/390px 캡처에서 글자와 버튼 배치를 확인했다.
+
+- 날짜와 시각: 2026-12-02 23:57 / 요청 요약: 다른 창·메시지 기본 글꼴 점검 및 통일 / 수정한 파일: js/scenes/GameScene.js, js/ui/MemoPanel.js, js/ui/InvestigationPanel.js, index.html, tasks.md, prompt.txt, work-log.md / 판단 근거: 모든 텍스트 생성부와 글꼴 변경 경로를 점검하여 나머지 누락 4곳을 sans-serif로 지정. 메시지 본문은 이미 통일되어 유지했으며 JS 문법과 기존 회귀 검사 통과.
