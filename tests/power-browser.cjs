@@ -9,7 +9,7 @@ let phaser;
 const enhanced = process.argv.includes('--enhanced');
 const audit = process.argv.includes('--audit');
 const visual = process.argv.includes('--visual');
-const harness = visual ? fs.readFileSync(path.join(__dirname, 'visual-harness.js'), 'utf8') : audit ? fs.readFileSync(path.join(__dirname, 'audit-harness.js'), 'utf8') : enhanced ? fs.readFileSync(path.join(__dirname, 'enhanced-harness.js'), 'utf8') : `
+const harness = process.argv.includes('--record') ? fs.readFileSync(path.join(__dirname, 'record-harness.js'), 'utf8') : visual ? fs.readFileSync(path.join(__dirname, 'visual-harness.js'), 'utf8') : audit ? fs.readFileSync(path.join(__dirname, 'audit-harness.js'), 'utf8') : enhanced ? fs.readFileSync(path.join(__dirname, 'enhanced-harness.js'), 'utf8') : `
 (async()=>{
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const check=(v,m)=>{if(!v)throw Error(m);};
@@ -75,7 +75,7 @@ const harness = visual ? fs.readFileSync(path.join(__dirname, 'visual-harness.js
   scene.pausedForMenu=true;
   const control=new ControlRoom(scene,panel,state,scene.feedback);
   control.openDoor();check(panel.message.text.includes('전원을 복구'),'door requires wiring');panel.hide();
-  state.solvePuzzle('배선');control.openDoor();check(panel.message.text.includes('실험 기록'),'door requires documents');panel.hide();
+  state.solvePuzzle('배선');state.solvePuzzle('기록 복원');control.openDoor();check(panel.message.text.includes('실험 기록'),'door requires documents');panel.hide();
   const pages=state.discoverDocument('incident-records');
   for(let page=0;page<3;page++){
     panel.showPages('실험 기록',pages,page);

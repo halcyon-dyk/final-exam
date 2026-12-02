@@ -1,0 +1,95 @@
+[
+  {
+    "ok": true,
+    "initialWidth": 960,
+    "clippedConfirmation": false,
+    "confirmationBounds": [
+      {
+        "x": 95,
+        "right": 150
+      },
+      {
+        "x": 225,
+        "right": 280
+      }
+    ],
+    "confirmationResizeAndClicks": true,
+    "driverRemainsAfterPickup": false,
+    "shortViewportStageHeight": 264,
+    "shortScrollNavigation": true,
+    "shortDesktopHeight": 480,
+    "width": 960,
+    "mode": "edge",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 39,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "initialWidth": 320,
+    "clippedConfirmation": false,
+    "confirmationBounds": [
+      {
+        "x": 95,
+        "right": 150
+      },
+      {
+        "x": 225,
+        "right": 280
+      }
+    ],
+    "confirmationResizeAndClicks": true,
+    "driverRemainsAfterPickup": false,
+    "shortViewportStageHeight": 264,
+    "shortScrollNavigation": true,
+    "shortDesktopHeight": 480,
+    "width": 320,
+    "mode": "edge",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 39,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "initialWidth": 390,
+    "clippedConfirmation": false,
+    "confirmationBounds": [
+      {
+        "x": 95,
+        "right": 150
+      },
+      {
+        "x": 225,
+        "right": 280
+      }
+    ],
+    "confirmationResizeAndClicks": true,
+    "driverRemainsAfterPickup": false,
+    "shortViewportStageHeight": 264,
+    "shortScrollNavigation": true,
+    "shortDesktopHeight": 480,
+    "width": 390,
+    "mode": "edge",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 39,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  }
+]

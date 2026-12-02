@@ -94,20 +94,23 @@ GameScene.prototype.create = async function() {
   control.createBackground=()=>{};
   const beforeControl=this.children.list.length;control.create();
   const objects=this.children.list.slice(beforeControl).filter(e=>e.type==='Rectangle');
-  for(const index of [0,2,3]){objects[index].emit('pointerdown');check(effectCalls.at(-1)==='paper','document sound');this.investigationPanel.hide();}
+  for(const index of [0,3,4]){objects[index].emit('pointerdown');check(effectCalls.at(-1)==='paper','document sound');this.investigationPanel.hide();}
   objects[1].emit('pointerdown');check(effectCalls.at(-1)==='cable','inspect wires');
   click('1');check(effectCalls.at(-1)==='error','terminal without wire');
   click('A');check(effectCalls.at(-1)==='click','wire select');click('2');check(effectCalls.at(-1)==='cable','wire connect');
   click('확인');check(effectCalls.at(-1)==='error','wrong wires');
   click('B');click('3');click('C');click('1');click('확인');check(effectCalls.at(-1)==='powerRestore','power restored');
   objects[1].emit('pointerdown');check(effectCalls.at(-1)==='cable','no power replay');this.investigationPanel.hide();
-  objects[4].emit('pointerdown');check(effectCalls.at(-1)==='click','door panel');
+  objects[2].emit('pointerdown');
+  for(const id of ['B','A','D','C']){click(id);click(id+' · 다음 칸에 넣기');}
+  click('복원 확인');check(effectCalls.at(-1)==='success'&&this.state.isSolved('기록 복원'),'record completion sound');
+  objects[5].emit('pointerdown');check(effectCalls.at(-1)==='click','door panel');
   click('달');click('확인');check(effectCalls.at(-1)==='error','wrong door');
   click('톱니');click('달');click('눈');check(effectCalls.at(-1)==='click','door input');
   const delayedCall=this.time.delayedCall;this.time.delayedCall=()=>{};
   click('확인');this.time.delayedCall=delayedCall;check(effectCalls.at(-1)==='doorOpen','door unlocked');
   const startScene=this.scene.start;let escaped=false;this.scene.start=()=>{escaped=true;};
-  const effectCount=effectCalls.length;objects[4].emit('pointerdown');this.scene.start=startScene;
+  const effectCount=effectCalls.length;objects[5].emit('pointerdown');this.scene.start=startScene;
   check(escaped&&effectCalls.length===effectCount,'no unlock replay on exit');this.investigationPanel.hide();
   objects.forEach(object=>object.destroy());
   this.children.list.filter(e=>e.depth===100&&e.type==='Text').forEach(e=>e.setVisible(false));

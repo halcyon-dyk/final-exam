@@ -4,6 +4,7 @@ const config = {
   width: 960,
   height: 640,
   backgroundColor: "#ffffff",
+  input: { touch: { capture: false } },
   scale: {
     mode: Phaser.Scale.RESIZE,
     autoCenter: Phaser.Scale.CENTER_BOTH,

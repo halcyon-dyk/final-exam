@@ -1,5 +1,15 @@
 // Shared document text for investigation, memos, and legacy save conversion.
+window.monitorFragments = [
+  { id: "A", text: "그 공백을 이용해 비상문 제어기에 접근했다. 수동 복구 요청은 접수됐지만, 승인은 보류됐다." },
+  { id: "B", text: "차단한 것은 복도의 조명이 아니라 감시 장치의 전원이었다. 이동 경로는 밝았지만, 관제 기록에는 아무도 지나가지 않은 것으로 남았다." },
+  { id: "C", text: "봉쇄까지 남은 시간은 지울 수 없었다. 대신 승인 대기 중인 요청에 이 기록을 연결했다. 누군가 원문을 복원한다면, 그 사람에게 남은 절차를 맡긴다. — R" },
+  { id: "D", text: "보류된 요청을 반복하는 대신, 그 원인을 확인했다. 제어기는 고장 나지 않았다. 사고와 함께 시작된 자동 봉쇄가 모든 수동 요청보다 우선하고 있었다." },
+];
 window.gameClues = {
+  "monitor-record": {
+    prefix: "복원 기록",
+    pages: [1, 0, 3, 2].map((index, page) => `복원 기록 (${page + 1}/4)\n${window.monitorFragments[index].text}`),
+  },
   "prison-note": {
     prefix: "기호 값:",
     pages: ["기호 값: 원=2, 사각형=7, 삼각형=4\n\n감시를 피해 숫자를 기호로 남겼다. 상자 안의 도구로 환풍구를 열어라. 다음 안내는 정비실 작업일지에 있다. — R"],

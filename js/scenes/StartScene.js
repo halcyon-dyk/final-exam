@@ -37,9 +37,17 @@ class StartScene extends Phaser.Scene {
     const placements = this.children.list.map(object => ({object, x:object.x/width, y:object.y/height, w:object.displayWidth/width, h:object.displayHeight/height}));
     const resize = ({width, height}) => {
       placements.forEach(({object,x,y,w,h}) => object.setPosition(x*width,y*height).setDisplaySize(w*width,h*height));
+      if (this.confirmElements?.length) {
+        this.confirmElements.forEach(element => element.destroy());
+        this.confirmElements = [];
+        this.confirmNewGame();
+      }
     };
     this.scale.on("resize", resize);
-    this.events.once("shutdown", () => this.scale.off("resize", resize));
+    this.events.once("shutdown", () => {
+      this.scale.off("resize", resize);
+      this.confirmElements = [];
+    });
   }
 
   addButtonArea(x, y, width, height, onClick) {
@@ -68,7 +76,6 @@ class StartScene extends Phaser.Scene {
       add(this.add.text(width / 2 + offset, height / 2 + 55, label, { fontSize: "18px", color: "#d7d2c8" }).setOrigin(0.5));
     });
     window.fitDialog(this, elements);
-    this.events.once("shutdown", () => { this.confirmElements = []; });
   }
 }
 

@@ -1,0 +1,10 @@
+﻿
+- 날짜와 시각: 2026-11-27 14:48 / 요청 요약: 전체 코드 점검과 실제 라이브 서버 테스트 / 수정한 파일: tests/live-server-browser.cjs, tests/edge-harness.js, tests/onestore-browser.cjs, tests/live-review-2026-11-27.md, tests/README.md, tests/live-enhanced-results.json, tests/live-audit-results.json, tests/live-edge-results.json, tasks.md, prompt.txt, work-log.md / 판단 근거: VS Code Five Server에서 원본 CDN과 자산을 사용하는 3폭 전체 진행/저장/클릭 검사를 통과했고 확인창 리사이즈와 획득 표시 문제를 재현했다. 낮은 높이 계산 경계를 별도 기록. 게임 코드 미변경, 초기 실패를 기록하고 검사기 설정·대기 조건 보완 후 순차 재검증.
+
+- 날짜와 시각: 2026-11-27 14:52 / 요청 요약: 1번 새 게임 확인창 리사이즈 수정 / 수정한 파일: js/scenes/StartScene.js, index.html, tests/edge-harness.js, tests/live-server-browser.cjs, tests/live-edge-results.json, tests/live-review-2026-11-27.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 창 크기 변경 시 열린 확인창을 다시 배치하고 실제 브라우저 뷰포트 반복 변경·좌표 클릭·저장 보존·새 게임 초기화를 3개 시작 폭에서 검증했다. 2·3번은 미수정 유지.
+
+- 날짜와 시각: 2026-11-29 21:40 / 요청 요약: 2·3번 수정 및 마무리 / 수정한 파일: js/rooms/PrisonRoom.js, js/main.js, index.html, design.md, tests/edge-harness.js, tests/live-server-browser.cjs, tests/live-edge-results.json, tests/live-enhanced-results.json, tests/live-review-2026-11-27.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 드라이버 획득 대상 즉시 제거와 최소 게임 높이·세로 스크롤·터치 스크롤 허용을 적용. 앞선 실제 Live Server 3폭 경계 검사 및 전체 탈출·이어하기, 회귀 검사 통과 결과를 재확인하고 완료 처리. 휴대폰 실물 터치 감각은 미검증.
+
+- 날짜와 시각: 2026-11-29 21:57 / 요청 요약: 통제실 배선도를 조작 안내로 변경 / 수정한 파일: js/rooms/ControlRoom.js, index.html, spec.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 정비실 발견 단서를 통제실에서 활용하도록 중복 정답을 제거. 종이 효과음과 기존 저장 유지, 모바일 이름표 줄바꿈 적용. 기존 3폭 9상태 배치 검사 통과 및 모바일 화면 확인.
+
+- 날짜와 시각: 2026-11-29 22:14 / 요청 요약: 통제실 모니터 기록 복원 퍼즐 추가 / 수정한 파일: js/puzzles/RecordPuzzle.js, js/state/Clues.js, js/rooms/ControlRoom.js, js/ui/HintPanel.js, index.html, spec.md, design.md, tasks.md, js/images/visual-states.md, tests/record-harness.js, tests/power-browser.cjs, tests/enhanced-harness.js, tests/visual-harness.js, tests/audit-harness.js, tests/hints.cjs, tests/regression.cjs, tests/toolbox-browser.cjs, tests/README.md, prompt.txt, work-log.md / 판단 근거: 합의한 원문 BADC를 독립 퍼즐로 구현하고 배선과 최종 비상문 사이에 연결. 기존 배경/음원 사용 및 기존 열린 문 보존. 단위·24순열·3폭 실제 클릭·6회 새로고침 전체 탈출·10상태 배치·음향 회귀 통과.

@@ -1,0 +1,53 @@
+[
+  {
+    "ok": true,
+    "width": 960,
+    "realReloads": 4,
+    "fullEscape": true,
+    "successFailureReset": true,
+    "mode": "enhanced",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 40,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "width": 320,
+    "realReloads": 4,
+    "fullEscape": true,
+    "successFailureReset": true,
+    "mode": "enhanced",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 40,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "width": 390,
+    "realReloads": 4,
+    "fullEscape": true,
+    "successFailureReset": true,
+    "mode": "enhanced",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 40,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  }
+]

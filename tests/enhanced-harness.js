@@ -103,7 +103,21 @@
       scene.memoPanel.show(); scene.memoPanel.page = state.notes.findIndex(n => n.startsWith('실험 기록 B')); scene.memoPanel.render(); scene.memoPanel.contents.emit('pointerdown'); dialog(); click('닫기'); scene.memoPanel.hide();
       control.openWirePuzzle(); for (const label of ['A', '2', 'B', '3', 'C', '1']) click(label); click('확인');
       check(state.isSolved('배선'), 'wiring');
-      control.openDoor(); click('톱니'); checkpoint('door-input'); return;
+      control.openRecordPuzzle();
+      click('B'); click('B · 다음 칸에 넣기'); checkpoint('record-input'); return;
+    }
+    if (phase === 'record-input') {
+      check(!state.isSolved('기록 복원'), 'unconfirmed record saved');
+      room().openRecordPuzzle();
+      check(scene.children.list.some(e=>e.text==='1: _   2: _   3: _   4: _'), 'record input survived reload');
+      for (const id of ['B','A','D','C']) { click(id); click(`${id} · 다음 칸에 넣기`); }
+      click('복원 확인'); check(state.isSolved('기록 복원') && state.clueIds.includes('monitor-record'), 'record restore');
+      checkpoint('record-solved'); return;
+    }
+    if (phase === 'record-solved') {
+      check(state.isSolved('기록 복원') && state.notes.filter(n=>n.startsWith('복원 기록')).length===4, 'restored record lost');
+      room().openRecordPuzzle(); dialog(); click('닫기');
+      room().openDoor(); click('톱니'); checkpoint('door-input'); return;
     }
     if (phase === 'door-input') {
       check(!state.isSolved('비상문'), 'unconfirmed door saved');
@@ -134,6 +148,6 @@
     check(state.currentRoom === '감금실' && !state.items.length && !state.clueIds.length && !state.isSolved('전력 배분') && state.hintUses === 0, 'new game reset');
     state.currentRoom = '정비실'; for (const key of ['상자', '정비실 통로', '공구함', '배선도']) state.solvedPuzzles[key] = true;
     scene.scene.restart(); await settle(); scene.hintPanel.showHint(); click('첫 힌트 공개 (+1회)'); dialog();
-    fetch('/report', {method:'POST',body:JSON.stringify({ok:true,width:scene.scale.width,realReloads:4,fullEscape:true,successFailureReset:true})});
+    fetch('/report', {method:'POST',body:JSON.stringify({ok:true,width:scene.scale.width,realReloads:6,fullEscape:true,successFailureReset:true})});
   } catch (error) { fetch('/report', {method:'POST',body:JSON.stringify({ok:false,phase:sessionStorage.getItem('testPhase'),error:error.stack})}); }
 })();

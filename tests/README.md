@@ -1,5 +1,7 @@
 # 강화판 검증 (2026-11-26)
 
+실제 VS Code Live/Five Server 점검: 서버를 켠 뒤 `node tests/live-server-browser.cjs`, `node tests/live-server-browser.cjs --audit`, `node tests/live-server-browser.cjs --edge`를 실행한다. 게임 응답을 바꾸지 않고 CDN까지 그대로 사용한다. 결과와 발견 사항은 [Live Server 점검](live-review-2026-11-27.md)에 기록한다.
+
 프로젝트 루트에서 Node로 실행한다. npm 설치·빌드는 필요 없다.
 
 ```powershell
@@ -13,6 +15,7 @@ node tests/power-browser.cjs --enhanced
 node tests/toolbox-browser.cjs
 node tests/power-browser.cjs --audit
 node tests/power-browser.cjs --visual
+node tests/power-browser.cjs --record
 ```
 
 - 단위 검사: 7과제·21단계 힌트 공개, 무료 재열람·저장 복원, 구버전 저장 변환·발견한 문서만 교체·반복 로드, 잘못된 저장, 음향 설정.
@@ -30,6 +33,8 @@ node tests/power-browser.cjs --visual
 4. 원스토어 앱 실기기에서 SDK 시작·백그라운드 복귀·기기 무음·종료 후 이어하기를 별도 확인한다.
 
 자동 검사의 버튼 이벤트 검증은 실제 터치 감각이나 설명 없는 사람의 추론 가능성 검증을 대신하지 않는다.
+
+2026-11-29 기록 복원: `--record`는 24개 순열·중복 조각·오답 입력 유지·지우기/초기화·실제 좌표 클릭·저장 복원·기존 열린 문을 검사한다. `--enhanced`는 모니터 입력 중/완료 후를 포함해 실제 새로고침 6회와 전체 탈출을 확인한다. 힌트 검사는 8과제·24단계로 확장했다.
 
 배경 조화 검사는 `--visual`로 실행한다. 3개 해상도에서 9가지 방 상태의 저장 복원과 이름표 배치를 검사하고 상태별 화면을 생성한다. 파일 대응표: [배경 상태 목록](../js/images/visual-states.md).
 

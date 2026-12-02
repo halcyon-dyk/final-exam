@@ -52,7 +52,7 @@
     check(!scene.pausedForMenu,'closed menu reappeared');
     state.currentRoom='통제실';scene.scene.restart();await wait(400);
     const stage=scene.layout.stage;
-    await pointerClick(stage.x+stage.width*.55,stage.y+stage.height*.68);
+    await pointerClick(stage.x+stage.width*.35,stage.y+stage.height*.54);
     const lowerWireClick=scene.children.list.some(e=>e.depth===200&&e.visible&&e.text==='A');
     check(lowerWireClick,'wire click did not open wiring puzzle');
     await clickLabel('닫기');

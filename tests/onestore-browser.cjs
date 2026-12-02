@@ -57,7 +57,7 @@ const harness = `
    window.sdkEvents.resume({ringerSilent:false});await wait(100);
    check(audio.level('music')===0.6,'device sound restored');
    scene.pausedForMenu=false;
-   await wait(1200);check(window.gameState.timeRemaining<time,'timer resumed');
+   await until(()=>window.gameState.timeRemaining<time);
    window.gameState.notes.push('exit-saved');window.sdkEvents.exit();
    check(JSON.parse(localStorage.getItem('escapeGameState')).notes.includes('exit-saved'),'sync exit save');
    scene.scene.start('ResultScene',{success:true});

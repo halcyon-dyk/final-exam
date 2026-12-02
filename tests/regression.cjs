@@ -27,10 +27,11 @@ const control=new ctx.window.ControlRoom(scene,panel,state,feedback);
 state.solvePuzzle('배선');state.discoverDocument('incident-records');
 let opened=0;vm.runInContext('SequencePuzzle = class {constructor(){window.opened=true}}',ctx);
 control.openDoor();assert.equal(ctx.window.opened,undefined);
-state.discoverDocument('facility-map');control.openDoor();assert.equal(ctx.window.opened,true);
+state.discoverDocument('facility-map');control.openDoor();assert.equal(ctx.window.opened,undefined);
+state.solvePuzzle('기록 복원');control.openDoor();assert.equal(ctx.window.opened,true);
 state.reset();const hint=Object.create(ctx.window.HintPanel.prototype);hint.state=state;
 assert.equal(hint.getTask(),'상자');state.solvePuzzle('상자');assert.equal(hint.getTask(),'환풍구');
-state.solvePuzzle('정비실 통로');assert.equal(hint.getTask(),'공구함');state.solvePuzzle('공구함');assert.equal(hint.getTask(),'손전등');state.solvePuzzle('배선도');assert.equal(hint.getTask(),'전력 배분');state.solvePuzzle('전력 배분');assert.equal(hint.getTask(),'배선');state.solvePuzzle('배선');assert.equal(hint.getTask(),'비상문');
+state.solvePuzzle('정비실 통로');assert.equal(hint.getTask(),'공구함');state.solvePuzzle('공구함');assert.equal(hint.getTask(),'손전등');state.solvePuzzle('배선도');assert.equal(hint.getTask(),'전력 배분');state.solvePuzzle('전력 배분');assert.equal(hint.getTask(),'배선');state.solvePuzzle('배선');assert.equal(hint.getTask(),'기록 복원');state.solvePuzzle('기록 복원');assert.equal(hint.getTask(),'비상문');
 const timer=Object.create(ctx.window.TimerDisplay.prototype);timer.state=state;timer.scene={pausedForMenu:true};timer.update=()=>{};
 timer.tick();assert.equal(state.timeRemaining,1200);timer.scene.pausedForMenu=false;timer.tick();assert.equal(state.timeRemaining,1199);
 // Capture the real puzzle opened by the room to exercise its reward callback.

@@ -24,9 +24,11 @@ class PrisonRoom {
     if (this.state.isSolved("상자")) {
       this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.59, stage.width * 0.25, stage.height * 0.40, "열린 상자", "상자 안에서 드라이버를 발견했다.");
       if (!this.state.hasItem("드라이버")) {
-        this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.74, stage.width * 0.14, stage.height * 0.08, "드라이버", "드라이버를 획득했다.", () => {
+        this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.74, stage.width * 0.14, stage.height * 0.08, "드라이버", "드라이버를 획득했다.", (object, tag) => {
           this.state.addItem("드라이버");
           this.state.solvePuzzle("드라이버 획득");
+          object.destroy();
+          tag.destroy();
           if (this.scene.inventoryPanel.background.visible) {
             this.scene.inventoryPanel.render();
           }
@@ -94,7 +96,7 @@ class PrisonRoom {
     tag.on("pointerdown", () => object.emit("pointerdown"));
     object.on("pointerdown", () => {
       this.panel.show(label, message);
-      onInspect?.();
+      onInspect?.(object, tag);
     });
     return tag;
   }

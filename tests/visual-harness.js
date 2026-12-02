@@ -18,7 +18,8 @@
       ['maintenance-powered','정비실',MaintenanceRoom,['공구함','전력 배분','통제실 통로'],'maintenancePowered'],
       ['control-off','통제실',ControlRoom,[],'controlBackground'],
       ['control-on','통제실',ControlRoom,['배선'],'controlPowered'],
-      ['control-open','통제실',ControlRoom,['배선','비상문'],'controlDoorOpen'],
+      ['control-restored','통제실',ControlRoom,['배선','기록 복원'],'controlPowered'],
+      ['control-open','통제실',ControlRoom,['배선','기록 복원','비상문'],'controlDoorOpen'],
     ];
     for(const [name,room,Room,keys,texture] of cases){
       scene.children.removeAll(true);state.reset();state.currentRoom=room;
@@ -28,7 +29,7 @@
       check(view.background.texture.key!=='__MISSING',name+' missing');
       if(room==='통제실'){
         const tags=scene.children.list.filter(e=>e.type==='Text'&&e.input);
-        check(tags.length===5,'five runtime labels');
+        check(tags.length===6,'six runtime labels');
         for(const tag of tags){const b=tag.getBounds();check(b.left>=0&&b.right<=scene.scale.width&&b.top>=0&&b.bottom<=scene.scale.height,name+' label bounds');}
         for(let i=0;i<tags.length;i++)for(let j=i+1;j<tags.length;j++)check(!Phaser.Geom.Intersects.RectangleToRectangle(tags[i].getBounds(),tags[j].getBounds()),name+' label overlap');
       }

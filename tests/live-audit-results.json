@@ -1,0 +1,101 @@
+[
+  {
+    "ok": true,
+    "width": 960,
+    "combinationBlocked": false,
+    "pauseLost": false,
+    "lowerWireClick": true,
+    "startSize": [
+      {
+        "width": 218.29457364341084,
+        "height": 49.13385826771653
+      }
+    ],
+    "itemSizes": [
+      {
+        "text": "• 드라이버",
+        "height": 48
+      },
+      {
+        "text": "▶ 손전등",
+        "height": 48
+      }
+    ],
+    "mode": "audit",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 41,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "width": 320,
+    "combinationBlocked": false,
+    "pauseLost": false,
+    "lowerWireClick": true,
+    "startSize": [
+      {
+        "width": 72.76485788113695,
+        "height": 49.13385826771653
+      }
+    ],
+    "itemSizes": [
+      {
+        "text": "드라이버",
+        "height": 64
+      },
+      {
+        "text": "손전등",
+        "height": 64
+      }
+    ],
+    "mode": "audit",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 41,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  },
+  {
+    "ok": true,
+    "width": 390,
+    "combinationBlocked": false,
+    "pauseLost": false,
+    "lowerWireClick": true,
+    "startSize": [
+      {
+        "width": 88.68217054263566,
+        "height": 49.13385826771653
+      }
+    ],
+    "itemSizes": [
+      {
+        "text": "드라이버",
+        "height": 64
+      },
+      {
+        "text": "손전등",
+        "height": 64
+      }
+    ],
+    "mode": "audit",
+    "url": "http://127.0.0.1:5500/index.html",
+    "runtime": {
+      "sdkEnabled": false,
+      "phaser": "3.80.1",
+      "images": 41,
+      "audio": 14
+    },
+    "exceptions": [],
+    "failedResources": []
+  }
+]
