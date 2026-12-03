@@ -122,6 +122,7 @@ class ControlRoom {
     if (label === "배선 작업 안내" && this.scene.layout.isMobile) tag.setWordWrapWidth(90, true);
     tag.x = Phaser.Math.Clamp(tag.x, stage.x + tag.width / 2, stage.x + stage.width - tag.width / 2);
     tag.y = Math.max(tag.y, stage.y + tag.height + 4);
+    const refreshStatus = window.createObjectStatus(this.scene, this.state, tag, label);
     tag.on("pointerdown", () => object.emit("pointerdown"));
     [object, tag].forEach(target => {
       target.on("pointerover", () => tag.setAlpha(1));
@@ -131,6 +132,7 @@ class ControlRoom {
       if (["배선 작업 안내", "실험 기록", "시설 지도"].includes(label)) window.audioManager.playEffect("paper");
       if (!opensDialog) this.panel.show(label, message);
       onInspect?.();
+      refreshStatus();
     });
     return tag;
   }

@@ -85,7 +85,7 @@ class GameScene extends Phaser.Scene {
     const {width, height} = this.scale;
     const elements = [];
     const add = e => { e.setDepth(500); elements.push(e); return e; };
-    add(this.add.rectangle(width / 2, height / 2, 350, 280, 0x30363a));
+    add(this.add.rectangle(width / 2, height / 2, 350, 280, 0x111315).setStrokeStyle(2, 0xd79a32));
     add(this.add.text(width / 2, height / 2 - 100, help ? "사물 조사 → 도구 선택 → 사용\n조합: 도구 선택 → 조합 → 다른 도구\n메모장과 힌트에서 단서를 확인하세요.\n이 화면에서는 시간이 멈춥니다." : "일시정지\n시간이 멈췄습니다.", {fontFamily:"sans-serif",fontSize:"18px",color:"#d7d2c8",align:"center",padding:{top:4,bottom:4},lineSpacing:6,wordWrap:{width:320}}).setOrigin(0.5,0));
     const toggle = add(this.add.text(width / 2, height / 2 + 55, "", {fontFamily:"sans-serif",fontSize:"18px",color:"#d79a32",padding:{top:4,bottom:4}}).setOrigin(0.5).setInteractive({useHandCursor:true}));
     const refresh = () => toggle.setText(`깜빡임: ${localStorage.getItem("escapeDisableFlash") === "true" ? "꺼짐" : "켜짐"}`);

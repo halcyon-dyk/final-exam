@@ -16,6 +16,7 @@ node tests/toolbox-browser.cjs
 node tests/power-browser.cjs --audit
 node tests/power-browser.cjs --visual
 node tests/power-browser.cjs --record
+node tests/power-browser.cjs --status
 ```
 
 - 단위 검사: 7과제·21단계 힌트 공개, 무료 재열람·저장 복원, 구버전 저장 변환·발견한 문서만 교체·반복 로드, 잘못된 저장, 음향 설정.

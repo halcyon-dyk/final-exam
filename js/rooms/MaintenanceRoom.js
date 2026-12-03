@@ -10,8 +10,13 @@ class MaintenanceRoom {
     const stage = this.scene.layout.stage;
     this.createBackground(stage);
     this.createObject(stage.x + stage.width * 0.18, stage.y + stage.height * 0.72, stage.width * 0.25, stage.height * 0.14, "손전등 본체", "작업대 아래에 놓인 손전등 본체다.", () => {
+      if (this.state.hasItem("손전등 본체") || this.state.hasItem("손전등")) {
+        this.panel.show("손전등 본체 · 획득 완료", "이미 가져간 부품이다. 보관함에서 확인하세요.");
+        return;
+      }
       window.audioManager.playEffect("flashlight");
       this.collectPart("손전등 본체");
+      this.panel.show("손전등 본체 · 획득 완료", "손전등 본체를 보관함에 넣었다.\n배터리를 찾아 조합하세요.");
     });
     this.toolboxTag = this.createObject(stage.x + stage.width * 0.84, stage.y + stage.height * 0.50, stage.width * 0.23, stage.height * 0.16, "공구함", "배터리가 보관된 공구함이다. 기호 잠금장치가 달려 있다.", () => this.openToolbox());
     this.createObject(stage.x + stage.width * 0.18, stage.y + stage.height * 0.55, stage.width * 0.18, stage.height * 0.13, "작업일지", "낡은 정비 작업일지다.", () => {
@@ -51,6 +56,7 @@ class MaintenanceRoom {
       const stage = this.scene.layout.stage;
       this.toolboxTag.y = stage.y + stage.height * (open ? (this.scene.layout.isMobile ? 0.34 : 0.25) : 0.42) - 4;
       this.toolboxTag.x = Math.min(stage.x + stage.width * 0.84, stage.x + stage.width - this.toolboxTag.width / 2);
+      this.toolboxTag.refreshStatus();
     }
   }
 
@@ -124,6 +130,8 @@ class MaintenanceRoom {
     }).setOrigin(0.5, 1).setAlpha(0.8).setDepth(1).setInteractive({ useHandCursor: true });
     const stage = this.scene.layout.stage;
     tag.x = Phaser.Math.Clamp(tag.x, stage.x + tag.width / 2, stage.x + stage.width - tag.width / 2);
+    const refreshStatus = window.createObjectStatus(this.scene, this.state, tag, label);
+    tag.refreshStatus = refreshStatus;
     tag.on("pointerdown", () => object.emit("pointerdown"));
     [object, tag].forEach(target => {
       target.on("pointerover", () => tag.setAlpha(1));
@@ -132,6 +140,7 @@ class MaintenanceRoom {
     object.on("pointerdown", () => {
       this.panel.show(label, message);
       onInspect?.();
+      refreshStatus();
     });
     return tag;
   }

@@ -22,11 +22,14 @@ class PrisonRoom {
     });
 
     if (this.state.isSolved("상자")) {
-      this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.59, stage.width * 0.25, stage.height * 0.40, "열린 상자", "상자 안에서 드라이버를 발견했다.");
+      this.boxTag = this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.59, stage.width * 0.25, stage.height * 0.40, "열린 상자", "", () => {
+        this.panel.show("열린 상자", this.state.hasItem("드라이버") ? "드라이버는 이미 꺼냈다. 보관함에서 선택해 사용할 수 있다." : "상자 안에 드라이버가 있다. 드라이버를 눌러 가져가세요.");
+      });
       if (!this.state.hasItem("드라이버")) {
         this.createObject(stage.x + stage.width * 0.80, stage.y + stage.height * 0.74, stage.width * 0.14, stage.height * 0.08, "드라이버", "드라이버를 획득했다.", (object, tag) => {
           this.state.addItem("드라이버");
           this.state.solvePuzzle("드라이버 획득");
+          this.boxTag.refreshStatus();
           object.destroy();
           tag.destroy();
           if (this.scene.inventoryPanel.background.visible) {
@@ -89,6 +92,8 @@ class PrisonRoom {
       padding: { left: 6, right: 6, top: 3, bottom: 3 },
     }).setOrigin(0.5, 1).setAlpha(0.72).setDepth(1).setInteractive({ useHandCursor: true });
 
+    const refreshStatus = window.createObjectStatus(this.scene, this.state, tag, label);
+    tag.refreshStatus = refreshStatus;
     object.on("pointerover", () => tag.setAlpha(1));
     object.on("pointerout", () => tag.setAlpha(0.72));
     tag.on("pointerover", () => tag.setAlpha(1));
@@ -97,6 +102,7 @@ class PrisonRoom {
     object.on("pointerdown", () => {
       this.panel.show(label, message);
       onInspect?.(object, tag);
+      if (tag.scene) refreshStatus();
     });
     return tag;
   }
