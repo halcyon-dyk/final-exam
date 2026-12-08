@@ -41,7 +41,7 @@ class AudioManager {
   }
 
   applySettings() {
-    if (this.background) this.background.setVolume(this.backgroundBase * this.level("music"));
+    if (this.background) this.background.setVolume(Math.min(1, this.backgroundBase * this.level("music")));
     for (const { sound, volume } of this.effectSounds.values()) sound.setVolume(volume * this.level("effects"));
     if (this.effectsGain) this.effectsGain.gain.setValueAtTime(this.level("effects"), this.context.currentTime);
   }
@@ -105,15 +105,15 @@ class AudioManager {
     if (!this.soundManager || this.room === room) return;
     this.stopBackground();
     const sounds = {
-      감금실: { key: "prisonAmbience", volume: 0.5 },
-      정비실: { key: "maintenanceAmbience", volume: 0.8 },
-      통제실: { key: "controlAmbience", volume: 1 },
+      감금실: { key: "prisonAmbience", volume: 0.6 },
+      정비실: { key: "maintenanceAmbience", volume: 0.96 },
+      통제실: { key: "controlAmbience", volume: 1.2 },
     };
     const sound = sounds[room];
     if (!sound) return;
     this.room = room;
     this.backgroundBase = sound.volume;
-    this.background = this.soundManager.add(sound.key, { loop: true, volume: sound.volume * this.level("music") });
+    this.background = this.soundManager.add(sound.key, { loop: true, volume: Math.min(1, sound.volume * this.level("music")) });
     this.background.play();
   }
 

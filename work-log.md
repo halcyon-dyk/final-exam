@@ -36,3 +36,5 @@
 - 날짜와 시각: 2026-12-08 11:08 / 요청 요약: 사물 아래 기록 표시 제거 / 수정한 파일: js/ui/ObjectStatus.js, index.html, spec.md, design.md, tests/status-harness.js, tasks.md, prompt.txt, work-log.md, tests 검사 PNG / 판단 근거: 기록 배지 생성 조건만 제거하고 저장·퍼즐 데이터는 유지. 단서 상태/기존 회귀 및 PC 브라우저 상태 검사 통과. 초기 검사의 이전 배지 개수 기대값을 갱신했다.
 
 - 날짜와 시각: 2026-12-08 11:16 / 요청 요약: 최종 전체 점검 / 수정한 파일: tests/final-review-2026-12-08.md, tasks.md, prompt.txt, work-log.md, tests 검사 PNG·음향 산출물 / 판단 근거: 문법·단위·브라우저 전체 진행/저장/퍼즐/배경/음향/SDK 검사 통과, PC 진행 차단 오류 미재현. 기록창 행 간격과 기존 모바일 표시 문제 및 실제 장비 확인 한계를 보고하고 게임 코드는 유지했다.
+
+- 날짜와 시각: 2026-12-08 16:57 / 요청 요약: 각 장소 배경음만 조금 증폭 / 수정한 파일: js/audio/AudioManager.js, index.html, tests/audio-settings.cjs, tasks.md, prompt.txt, work-log.md / 판단 근거: 방별 배경음 기준 레벨을 20% 높이되 최종 볼륨 상한을 적용하고 기존 사용자 설정·효과음은 유지. 문법·음향 설정·회귀 검사 통과.
