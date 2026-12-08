@@ -31,7 +31,7 @@ class CodePuzzle {
   }
 
   createButton(x, y, label, onClick, buttonWidth = 54) {
-    const button = this.scene.add.rectangle(x, y, buttonWidth, 44, label === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true });
+    const button = this.scene.add.rectangle(x, y, buttonWidth, 44, label === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true });
     const text = this.scene.add.text(x, y, label, { color: label === "확인" ? "#111315" : "#d7d2c8", fontFamily: "sans-serif", fontSize: "18px" }).setOrigin(0.5);
     button.on("pointerdown", onClick);
     this.add(button);

@@ -35,6 +35,7 @@ class PrisonRoom {
           if (this.scene.inventoryPanel.background.visible) {
             this.scene.inventoryPanel.render();
           }
+          this.panel.hide();
           this.feedback.play("드라이버를 획득했다. 환풍구에 사용해 보세요.");
         });
       }
@@ -50,9 +51,7 @@ class PrisonRoom {
       }
       new CodePuzzle(this.scene, "427", () => {
         this.state.solvePuzzle("상자");
-        window.audioManager.playEffect("unlock");
-        this.feedback.play("상자가 열렸다.");
-        this.scene.time.delayedCall(300, () => this.scene.scene.restart());
+        this.scene.scene.restart({ boxOpened: true });
       });
     });
   }

@@ -3,7 +3,7 @@ class Feedback {
     this.scene = scene;
   }
 
-  play(message, soundType = "feedback", duration = 1200) {
+  play(message, soundType = "feedback", duration = 1500) {
     const { width, height } = this.scene.scale;
     if (localStorage.getItem("escapeDisableFlash") !== "true") this.scene.cameras.main.flash(250, 255, 236, 153);
     if (this.cue?.active) {

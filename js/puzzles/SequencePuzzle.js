@@ -22,10 +22,11 @@ class SequencePuzzle {
     this.createButton(width / 2 - 64, height / 2 + 75, "닫기", () => this.destroy());
     this.createButton(width / 2 + 64, height / 2 + 75, "확인", () => this.check());
     window.fitDialog(this.scene, this.elements);
+    this.update();
   }
 
   createButton(x, y, symbol, action) {
-    const button = this.scene.add.rectangle(x, y, 80, 48, symbol === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true });
+    const button = this.scene.add.rectangle(x, y, action ? 104 : 80, 44, symbol === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true });
     const text = this.scene.add.text(x, y, symbol, { color: symbol === "확인" ? "#111315" : "#d7d2c8", fontFamily: "sans-serif", fontSize: "18px" }).setOrigin(0.5);
     button.on("pointerdown", action || (() => this.select(symbol)));
     this.add(button);
@@ -54,7 +55,7 @@ class SequencePuzzle {
     this.onSuccess();
   }
 
-  update() { this.display.setText(`입력: ${this.input.join(" → ")}`); }
+  update() { this.display.setText(this.expected.map((_, index) => this.input[index] || "_").join(" → ")); }
   add(element) { element.setDepth(200); this.elements.push(element); }
   destroy() { this.elements.forEach((element) => element.destroy()); }
 }

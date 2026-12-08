@@ -12,7 +12,7 @@ class ResultScene extends Phaser.Scene {
     this.success = data.success === true;
   }
 
-  create() {
+  create(data = {}) {
     window.watchResize(this);
     const { width, height } = this.scale;
     const state = window.gameState;
@@ -21,7 +21,7 @@ class ResultScene extends Phaser.Scene {
 
     if (this.success) {
       window.audioManager.stopBackground();
-      window.audioManager.playEffect("success");
+      if (!data.resizeOnly) window.audioManager.playEffect("success");
       this.cameras.main.setBackgroundColor("#111315");
       this.add.image(width / 2, height / 2, "successBackground").setDisplaySize(width, height);
 
@@ -37,7 +37,7 @@ class ResultScene extends Phaser.Scene {
     }
 
     window.audioManager.stopBackground();
-    window.audioManager.playEffect("failure");
+    if (!data.resizeOnly) window.audioManager.playEffect("failure");
     this.cameras.main.setBackgroundColor("#111315");
     this.add.image(width / 2, height / 2, "failureBackground").setDisplaySize(width, height);
     this.add.text(width * 0.564, height * 0.531, String(state.hintUses), {

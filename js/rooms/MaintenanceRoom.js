@@ -14,9 +14,9 @@ class MaintenanceRoom {
         this.panel.show("손전등 본체 · 획득 완료", "이미 가져간 부품이다. 보관함에서 확인하세요.");
         return;
       }
-      window.audioManager.playEffect("flashlight");
       this.collectPart("손전등 본체");
-      this.panel.show("손전등 본체 · 획득 완료", "손전등 본체를 보관함에 넣었다.\n배터리를 찾아 조합하세요.");
+      this.panel.hide();
+      this.feedback.play("손전등 본체를 획득했다. 배터리를 찾아 조합하세요.", "flashlight");
     });
     this.toolboxTag = this.createObject(stage.x + stage.width * 0.84, stage.y + stage.height * 0.50, stage.width * 0.23, stage.height * 0.16, "공구함", "배터리가 보관된 공구함이다. 기호 잠금장치가 달려 있다.", () => this.openToolbox());
     this.createObject(stage.x + stage.width * 0.18, stage.y + stage.height * 0.55, stage.width * 0.18, stage.height * 0.13, "작업일지", "낡은 정비 작업일지다.", () => {

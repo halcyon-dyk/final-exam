@@ -28,8 +28,8 @@ class PowerPuzzle {
     return this.add(this.scene.add.text(x, y, text, { fontFamily: "sans-serif", fontSize: `${size}px`, color, align: "center" }).setOrigin(0.5));
   }
   button(x, y, width, text, action) {
-    this.add(this.scene.add.rectangle(x, y, width, 48, 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true })).on("pointerdown", action);
-    return this.text(x, y, text);
+    this.add(this.scene.add.rectangle(x, y, width, 44, text === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true })).on("pointerdown", action);
+    return this.text(x, y, text, 18, text === "확인" ? "#111315" : "#d7d2c8");
   }
   usedPower() { return this.switches.reduce((sum, on, index) => sum + (on ? [2, 2, 1][index] : 0), 0); }
   toggle(index) {

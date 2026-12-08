@@ -5,6 +5,7 @@ class WirePuzzle {
     this.selectedWire = null;
     this.connections = {};
     this.elements = [];
+    this.wireButtons = {};
     this.create();
   }
 
@@ -27,16 +28,18 @@ class WirePuzzle {
   }
 
   createButton(x, y, label, onClick, buttonWidth = 56) {
-    const button = this.scene.add.rectangle(x, y, buttonWidth, 44, label === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true });
+    const button = this.scene.add.rectangle(x, y, buttonWidth, 44, label === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true });
     const text = this.scene.add.text(x, y, label, { color: label === "확인" ? "#111315" : "#d7d2c8", fontFamily: "sans-serif", fontSize: "18px" }).setOrigin(0.5);
     button.on("pointerdown", onClick);
     this.add(button);
     this.add(text);
+    if (["A", "B", "C"].includes(label)) this.wireButtons[label] = { button, text };
   }
 
   selectWire(wire) {
     window.audioManager.playEffect("click");
     this.selectedWire = wire;
+    this.refreshSelection();
     this.message.setText(`${wire} 전선을 선택했습니다. 단자를 선택하세요.`);
   }
 
@@ -49,12 +52,21 @@ class WirePuzzle {
     this.connections[this.selectedWire] = terminal;
     window.audioManager.playEffect("cable");
     this.selectedWire = null;
+    this.refreshSelection();
     this.updateDisplay();
     this.message.setText("연결을 바꾸려면 전선을 다시 선택하세요.");
   }
 
   updateDisplay() {
     this.display.setText(["A", "B", "C"].map((wire) => `${wire} → ${this.connections[wire] ?? "-"}`).join("\n"));
+  }
+
+  refreshSelection() {
+    Object.entries(this.wireButtons).forEach(([wire, { button, text }]) => {
+      const selected = wire === this.selectedWire;
+      button.setFillStyle(selected ? 0xd79a32 : 0x30363a);
+      text.setColor(selected ? "#111315" : "#d7d2c8");
+    });
   }
 
   check() {

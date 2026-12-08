@@ -5,7 +5,8 @@ class ToolboxPuzzle extends SequencePuzzle {
     const y = height / 2;
     const w = Math.min(400, width - 20);
     this.add(this.scene.add.rectangle(x, y, w, 320, 0x111315).setStrokeStyle(2, 0xd79a32));
-    this.add(this.scene.add.text(x, y - 120, "공구함", { color: "#d7d2c8", fontFamily: "sans-serif", fontSize: "44px" }).setOrigin(0.5));
+    this.add(this.scene.add.text(x, y - 120, "공구함", { color: "#d79a32", fontFamily: "sans-serif", fontSize: "22px" }).setOrigin(0.5));
+    this.add(this.scene.add.rectangle(x, y - 55, w - 32, 56, 0x30363a).setStrokeStyle(1, 0xd79a32));
     this.display = this.scene.add.text(x, y - 55, "입력: ", { color: "#d7d2c8", fontFamily: "sans-serif", fontSize: "22px" }).setOrigin(0.5);
     this.add(this.display);
     this.message = this.scene.add.text(x, y + 130, "", { color: "#b94343", fontFamily: "sans-serif", fontSize: "18px" }).setOrigin(0.5);
@@ -14,11 +15,12 @@ class ToolboxPuzzle extends SequencePuzzle {
     this.createButton(x - 64, y + 75, "닫기", () => this.destroy());
     this.createButton(x + 64, y + 75, "확인", () => this.check());
     window.fitDialog(this.scene, this.elements);
+    this.update();
   }
 
   createButton(x, y, symbol, action) {
-    const button = this.scene.add.rectangle(x, y, 80, 48, 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true });
-    const label = this.scene.add.text(x, y, symbol, { color: "#d7d2c8", fontFamily: "sans-serif", fontSize: "22px" }).setOrigin(0.5);
+    const button = this.scene.add.rectangle(x, y, action ? 104 : 80, 44, symbol === "확인" ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true });
+    const label = this.scene.add.text(x, y, symbol, { color: symbol === "확인" ? "#111315" : "#d7d2c8", fontFamily: "sans-serif", fontSize: "18px" }).setOrigin(0.5);
     button.on("pointerdown", action || (() => this.select(symbol)));
     this.add(button);
     this.add(label);

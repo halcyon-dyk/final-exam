@@ -67,6 +67,7 @@ class GameScene extends Phaser.Scene {
     this.createRoom();
 
     this.createToolbar(width);
+    if (data.boxOpened) this.feedback.play("상자가 열렸다.", "unlock");
     if (data.restoreMenu) this.showMenu(data.menuHelp);
     if (this.state.migrationNoticePending) {
       this.state.migrationNoticePending = false;

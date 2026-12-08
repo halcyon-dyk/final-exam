@@ -8,8 +8,8 @@ const reports = [];
 let phaser;
 const enhanced = process.argv.includes('--enhanced');
 const audit = process.argv.includes('--audit');
-const visual = process.argv.includes('--visual') || process.argv.includes('--status');
-const harness = process.argv.includes('--status') ? fs.readFileSync(path.join(__dirname, 'status-harness.js'), 'utf8') : process.argv.includes('--record') ? fs.readFileSync(path.join(__dirname, 'record-harness.js'), 'utf8') : visual ? fs.readFileSync(path.join(__dirname, 'visual-harness.js'), 'utf8') : audit ? fs.readFileSync(path.join(__dirname, 'audit-harness.js'), 'utf8') : enhanced ? fs.readFileSync(path.join(__dirname, 'enhanced-harness.js'), 'utf8') : `
+const visual = process.argv.includes('--puzzle-ui') || process.argv.includes('--visual') || process.argv.includes('--status');
+const harness = process.argv.includes('--puzzle-ui') ? fs.readFileSync(path.join(__dirname, 'puzzle-ui-harness.js'), 'utf8') : process.argv.includes('--result-audio') ? fs.readFileSync(path.join(__dirname, 'result-audio-harness.js'), 'utf8') : process.argv.includes('--status') ? fs.readFileSync(path.join(__dirname, 'status-harness.js'), 'utf8') : process.argv.includes('--record') ? fs.readFileSync(path.join(__dirname, 'record-harness.js'), 'utf8') : visual ? fs.readFileSync(path.join(__dirname, 'visual-harness.js'), 'utf8') : audit ? fs.readFileSync(path.join(__dirname, 'audit-harness.js'), 'utf8') : enhanced ? fs.readFileSync(path.join(__dirname, 'enhanced-harness.js'), 'utf8') : `
 (async()=>{
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const check=(v,m)=>{if(!v)throw Error(m);};

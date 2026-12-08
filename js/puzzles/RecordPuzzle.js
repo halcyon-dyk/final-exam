@@ -18,13 +18,13 @@ class RecordPuzzle {
     ));
     this.body = this.text(x, top + 160, "");
     this.body.setOrigin(0.5, 0).setWordWrapWidth(w - 40, true);
-    this.placeLabel = this.button(x, top + h - 155, w - 40, "", () => this.place());
-    this.message = this.text(x, top + h - 111, "조각을 읽고 문맥이 이어지게 배치하세요.");
+    this.placeLabel = this.button(x, top + h - 167, w - 40, "", () => this.place());
+    this.message = this.text(x, top + h - 123, "조각을 읽고 문맥이 이어지게 배치하세요.");
     this.message.setWordWrapWidth(w - 32, true);
-    this.button(x - 66, top + h - 70, 120, "한 칸 지우기", () => { this.input.pop(); this.refresh(); });
-    this.button(x + 66, top + h - 70, 120, "초기화", () => { this.input = []; this.refresh(); });
-    this.button(x - 66, top + h - 24, 120, "닫기", () => this.destroy());
-    this.button(x + 66, top + h - 24, 120, "복원 확인", () => this.check());
+    this.button(x - 66, top + h - 82, 120, "한 칸 지우기", () => { this.input.pop(); this.refresh(); });
+    this.button(x + 66, top + h - 82, 120, "초기화", () => { this.input = []; this.refresh(); });
+    this.button(x - 64, top + h - 36, 104, "닫기", () => this.destroy());
+    this.button(x + 64, top + h - 36, 104, "복원 확인", () => this.check());
     window.fitDialog(scene, this.elements);
     this.refresh();
   }
@@ -34,14 +34,21 @@ class RecordPuzzle {
     return this.add(this.scene.add.text(x, y, value, { fontFamily: "sans-serif", fontSize: `${size}px`, color, align: "center" }).setOrigin(0.5));
   }
   button(x, y, width, label, action) {
-    const button = this.add(this.scene.add.rectangle(x, y, width, 44, 0x30363a).setStrokeStyle(1, 0xd79a32).setInteractive({ useHandCursor: true }));
+    const primary = label === "복원 확인";
+    const button = this.add(this.scene.add.rectangle(x, y, width, 44, primary ? 0xd79a32 : 0x30363a).setStrokeStyle(2, 0xd79a32).setInteractive({ useHandCursor: true }));
     button.on("pointerdown", () => { window.audioManager.playEffect("click"); action(); });
-    return this.text(x, y, label);
+    const text = this.text(x, y, label, 18, primary ? "#111315" : "#d7d2c8");
+    text.plate = button;
+    return text;
   }
   refresh() {
     this.order.setText([0, 1, 2, 3].map(index => `${index + 1}: ${this.input[index] || "_"}`).join("   "));
     this.body.setText(window.monitorFragments.find(fragment => fragment.id === this.selected).text);
-    this.tabs.forEach(tab => tab.setColor(tab.text === this.selected ? "#d79a32" : "#d7d2c8"));
+    this.tabs.forEach(tab => {
+      const selected = tab.text === this.selected;
+      tab.setColor(selected ? "#111315" : "#d7d2c8");
+      tab.plate.setFillStyle(selected ? 0xd79a32 : 0x30363a);
+    });
     this.placeLabel.setText(this.input.includes(this.selected) ? `${this.selected} · 이미 배치한 조각` : `${this.selected} · 다음 칸에 넣기`);
     this.message?.setText("조각을 읽고 문맥이 이어지게 배치하세요.");
   }

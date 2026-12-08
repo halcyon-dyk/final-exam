@@ -24,3 +24,13 @@
 - 날짜와 시각: 2026-12-03 23:04 / 요청 요약: 드라이버와 배터리까지 획득 상태 표시 확대 및 마무리 / 수정한 파일: js/ui/ObjectStatus.js, js/rooms/PrisonRoom.js, js/rooms/MaintenanceRoom.js, index.html, tests/status-harness.js, tests 검사 PNG, spec.md, design.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 기존 드라이버 소지와 공구함 해결 상태를 이용해 별도 저장 변경 없이 획득 이력을 표시. 획득 즉시 갱신·재조사·조합 후 유지·저장 복원·초기화 검사를 통과했다.
 
 - 날짜와 시각: 2026-12-03 23:09 / 요청 요약: 획득·기록 표시가 전체적으로 잘 적용되었는지 점검 / 수정한 파일: tasks.md, prompt.txt, work-log.md, tests 검사 PNG / 판단 근거: 로컬 HTTP 임시 Chrome 3폭에서 상태·전체 탈출·저장·클릭 검사를 모두 통과했고 PC 캡처의 배지 배치 확인. 27개 JS 문법 및 단위 5종 통과. 새 결함은 재현되지 않아 게임 코드는 수정하지 않았다.
+
+- 날짜와 시각: 2026-12-03 23:17 / 요청 요약: 짧은 안내를 1.5초 유지+0.5초 소멸로 하고 안내 중 즉시 진행 / 수정한 파일: js/ui/Feedback.js, js/rooms/PrisonRoom.js, js/rooms/MaintenanceRoom.js, js/scenes/GameScene.js, index.html, tests/status-harness.js, tests 검사 PNG, spec.md, design.md, tasks.md, prompt.txt, work-log.md / 판단 근거: 상자 안내가 300ms 뒤 소실되던 재시작을 즉시 갱신 후 안내로 바꾸고 획득 모달 차단을 제거. 짧은 안내 시간·페이드·실제 클릭 및 전체 진행 검증 통과, 기존 긴 안내 유지.
+
+- 날짜와 시각: 2026-12-03 23:19 / 요청 요약: 2번 결과 화면 크기 변경 시 효과음 반복 수정 / 수정한 파일: js/ui/Layout.js, js/scenes/ResultScene.js, index.html, spec.md, tasks.md, tests/result-audio-harness.js, tests/power-browser.cjs, tests/README.md, tests 검사 PNG, prompt.txt, work-log.md / 판단 근거: resizeOnly 장면 데이터로 재배치 때만 종료음을 생략하여 새 플레이의 정상 종료음은 보존. 3폭 각각 9회 resize 및 성공/실패/재시작 검증 통과.
+
+- 날짜와 시각: 2026-12-03 23:23 / 요청 요약: 3번 퍼즐창 버튼과 선택 상태 디자인 통일 / 수정한 파일: js/puzzles/CodePuzzle.js, js/puzzles/WirePuzzle.js, js/puzzles/SequencePuzzle.js, js/puzzles/ToolboxPuzzle.js, js/puzzles/PowerPuzzle.js, js/puzzles/RecordPuzzle.js, index.html, spec.md, design.md, tasks.md, tests/puzzle-ui-harness.js, tests/power-browser.cjs, tests/README.md, tests 검사 PNG, prompt.txt, work-log.md / 판단 근거: 기존 퍼즐별 버튼 크기·확인 색 차이를 통일하고 입력/선택 상태만 보강. 정답·규칙을 유지하며 PC 화면 확인과 3폭 전체 진행·저장·24순열 회귀 통과.
+
+- 날짜와 시각: 2026-12-08 11:05 / 요청 요약: 퍼즐창 버튼 통일 작업 마무리 / 수정한 파일: prompt.txt, work-log.md / 판단 근거: 6개 퍼즐 UI 변경과 캐시 버전·명세·디자인·tasks 완료 기록이 이미 반영되어 있음을 확인했다. 기존 회귀 검사를 다시 통과했으며 앞선 3폭 UI/전체 탈출/기록 복원 검사 결과를 확인했다. 추가 게임 코드 변경 없음.
+
+- 날짜와 시각: 2026-12-08 11:08 / 요청 요약: 사물 아래 기록 표시 제거 / 수정한 파일: js/ui/ObjectStatus.js, index.html, spec.md, design.md, tests/status-harness.js, tasks.md, prompt.txt, work-log.md, tests 검사 PNG / 판단 근거: 기록 배지 생성 조건만 제거하고 저장·퍼즐 데이터는 유지. 단서 상태/기존 회귀 및 PC 브라우저 상태 검사 통과. 초기 검사의 이전 배지 개수 기대값을 갱신했다.
